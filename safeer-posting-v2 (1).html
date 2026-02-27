@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a2e1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Safeer Posting">
+<title>Safeer Posting 🇵🇰</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   SAFEER POSTING — WATERCOLOUR WHITE-GREEN THEME
+   ============================================ */
+:root {
+  /* Watercolour palette */
+  --wc-bg:       #f4faf6;
+  --wc-bg2:      #eaf5ee;
+  --wc-bg3:      #dff0e6;
+  --wc-card:     rgba(255,255,255,0.85);
+  --wc-card2:    rgba(255,255,255,0.65);
+  --wc-border:   rgba(0,120,60,0.12);
+  --wc-border2:  rgba(0,120,60,0.22);
+
+  --g1: #006633;
+  --g2: #00994d;
+  --g3: #00cc66;
+  --g4: #33d97f;
+  --g-glow: rgba(0,153,77,0.18);
+  --g-soft: rgba(0,153,77,0.08);
+
+  --gold: #c8860a;
+  --gold2: #f0a800;
+  --gold-soft: rgba(200,134,10,0.1);
+
+  --text:  #0d2818;
+  --text2: #3d6b4f;
+  --text3: #7aaa8a;
+  --white: #ffffff;
+
+  --cat-exam:    #1565C0;
+  --cat-board:   #6A1B9A;
+  --cat-jobs:    #E65100;
+  --cat-scholar: #00695C;
+  --cat-admit:   #AD1457;
+  --cat-hec:     #2E7D32;
+
+  --radius:    16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow:    0 4px 24px rgba(0,100,50,0.1);
+  --shadow-lg: 0 12px 48px rgba(0,100,50,0.15);
+
+  --font-head: 'Playfair Display', serif;
+  --font-ui:   'Outfit', sans-serif;
+  --font-urdu: 'Amiri', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+
+body {
+  font-family: var(--font-ui);
+  background: var(--wc-bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Watercolour background blobs */
+body::before {
+  content:'';
+  position: fixed; inset:0; z-index:-1;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 10%, rgba(0,180,90,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% 20%, rgba(0,200,100,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 90%, rgba(0,150,70,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(180,230,200,0.15) 0%, transparent 50%);
+  pointer-events:none;
+}
+
+/* ===== SPLASH ===== */
+#splash {
+  position:fixed; inset:0; z-index:9999;
+  background: linear-gradient(160deg, #f0faf4 0%, #e0f2e9 40%, #c8ead6 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+  transition: opacity 0.7s ease;
+}
+.sp-avatar {
+  width:100px; height:100px; border-radius:50%;
+  overflow:hidden; border:4px solid var(--g2);
+  box-shadow: 0 0 0 8px rgba(0,153,77,0.12), 0 0 0 16px rgba(0,153,77,0.06);
+  animation: splashFloat 3s ease-in-out infinite;
+  background: #fff;
+}
+.sp-avatar img { width:100%; height:100%; object-fit:cover; }
+@keyframes splashFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.sp-name {
+  font-family: var(--font-head);
+  font-size: 2.2rem; font-weight:900;
+  color: var(--g1);
+  text-shadow: 2px 2px 0 rgba(0,100,50,0.1);
+}
+.sp-tag { font-size:0.88rem; color:var(--text2); letter-spacing:2px; text-transform:uppercase; font-weight:600; }
+.sp-flag { font-size:2rem; }
+.sp-bar { width:200px; height:4px; background:rgba(0,100,50,0.1); border-radius:10px; overflow:hidden; margin-top:8px; }
+.sp-fill { height:100%; background:linear-gradient(90deg,var(--g1),var(--g3)); border-radius:10px; animation:spFill 2.5s ease-out forwards; }
+@keyframes spFill { to{width:100%} }
+
+/* ===== LAYOUT ===== */
+.app { max-width:480px; margin:0 auto; min-height:100vh; position:relative; padding-bottom:80px; }
+
+@media(min-width:960px){
+  .sidebar { display:flex !important; }
+  .bottom-nav { display:none !important; }
+  .app { max-width:none; margin-left:270px; padding-bottom:0; }
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  display:none; position:fixed; left:0; top:0; bottom:0; width:270px;
+  background: linear-gradient(180deg, #fff 0%, #f2faf5 100%);
+  border-right:1px solid var(--wc-border2);
+  flex-direction:column; padding:28px 16px;
+  z-index:200; box-shadow:4px 0 24px rgba(0,100,50,0.08);
+}
+.sb-brand { display:flex; align-items:center; gap:12px; padding:0 8px 24px; border-bottom:1px solid var(--wc-border); margin-bottom:16px; }
+.sb-avatar { width:48px; height:48px; border-radius:50%; overflow:hidden; border:2px solid var(--g2); flex-shrink:0; background:#fff; }
+.sb-avatar img { width:100%; height:100%; object-fit:cover; }
+.sb-brand-name { font-family:var(--font-head); font-size:1.1rem; font-weight:700; color:var(--g1); }
+.sb-brand-sub { font-size:0.7rem; color:var(--text2); margin-top:1px; }
+.sb-section { font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--text3); padding:12px 8px 6px; }
+.sb-btn {
+  display:flex; align-items:center; gap:11px; padding:12px 14px; border-radius:12px;
+  border:none; background:transparent; color:var(--text2);
+  font-family:var(--font-ui); font-size:0.9rem; font-weight:600;
+  cursor:pointer; transition:all 0.2s; text-align:left; width:100%; margin-bottom:2px;
+}
+.sb-btn:hover { background:var(--g-soft); color:var(--g1); }
+.sb-btn.active { background:linear-gradient(135deg,rgba(0,153,77,0.12),rgba(0,204,102,0.08)); color:var(--g1); border:1px solid var(--wc-border2); }
+.sb-icon { font-size:1.1rem; width:22px; text-align:center; }
+.sb-timer {
+  margin-top:auto; padding:14px; background:var(--g-soft);
+  border:1px solid var(--wc-border2); border-radius:var(--radius);
+}
+.sb-timer-label { font-size:0.7rem; color:var(--text2); font-weight:600; text-transform:uppercase; letter-spacing:1px; }
+.sb-timer-val { font-family:var(--font-head); font-size:1.5rem; font-weight:700; color:var(--g1); margin-top:3px; }
+.sb-timer-sub { font-size:0.7rem; color:var(--text3); margin-top:2px; }
+
+/* ===== TOPBAR ===== */
+.topbar {
+  position:sticky; top:0; z-index:100;
+  background:rgba(244,250,246,0.92);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--wc-border);
+  padding:48px 16px 14px;
+}
+.tb-inner { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.tb-left { display:flex; align-items:center; gap:11px; }
+.tb-avatar { width:38px; height:38px; border-radius:50%; overflow:hidden; border:2px solid var(--g2); background:#fff; flex-shrink:0; }
+.tb-avatar img { width:100%; height:100%; object-fit:cover; }
+.tb-greet { font-size:0.68rem; color:var(--text2); font-weight:500; }
+.tb-name { font-family:var(--font-head); font-size:1rem; font-weight:700; color:var(--g1); }
+.tb-right { display:flex; align-items:center; gap:8px; }
+.tb-timer-pill {
+  background:var(--g-soft); border:1px solid var(--wc-border2);
+  border-radius:30px; padding:6px 12px;
+  font-size:0.72rem; font-weight:700; color:var(--g1);
+  display:flex; align-items:center; gap:5px;
+}
+.refresh-btn {
+  background:linear-gradient(135deg,var(--g1),var(--g2));
+  border:none; border-radius:30px; padding:9px 16px;
+  font-family:var(--font-ui); font-size:0.82rem; font-weight:700;
+  color:#fff; cursor:pointer; transition:all 0.25s;
+  box-shadow:0 4px 16px var(--g-glow);
+  display:flex; align-items:center; gap:6px;
+}
+.refresh-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px var(--g-glow); }
+.refresh-btn:active { transform:scale(0.97); }
+
+/* ===== CONTENT ===== */
+.content { padding:14px 14px 20px; }
+.page { display:none; animation:pgIn 0.3s ease; }
+.page.active { display:block; }
+@keyframes pgIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== CATEGORY FILTER ===== */
+.cat-scroll { overflow-x:auto; margin:0 -14px; padding:0 14px 2px; scrollbar-width:none; margin-bottom:14px; }
+.cat-scroll::-webkit-scrollbar { display:none; }
+.cat-row { display:flex; gap:8px; width:max-content; }
+.cat-chip {
+  padding:7px 14px; border-radius:30px;
+  border:1.5px solid var(--wc-border2);
+  background:var(--wc-card); color:var(--text2);
+  font-size:0.75rem; font-weight:700; cursor:pointer;
+  transition:all 0.2s; white-space:nowrap;
+  font-family:var(--font-ui);
+}
+.cat-chip:hover { border-color:var(--g2); color:var(--g1); }
+.cat-chip.active { background:var(--g1); border-color:var(--g1); color:#fff; }
+.cat-chip.exam.active    { background:var(--cat-exam); border-color:var(--cat-exam); }
+.cat-chip.board.active   { background:var(--cat-board); border-color:var(--cat-board); }
+.cat-chip.jobs.active    { background:var(--cat-jobs); border-color:var(--cat-jobs); }
+.cat-chip.scholar.active { background:var(--cat-scholar); border-color:var(--cat-scholar); }
+.cat-chip.admit.active   { background:var(--cat-admit); border-color:var(--cat-admit); }
+
+/* ===== STATS ROW ===== */
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:16px; }
+.stat-card {
+  background:var(--wc-card);
+  border:1px solid var(--wc-border);
+  border-radius:var(--radius); padding:12px 8px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);
+  position:relative; overflow:hidden;
+}
+.stat-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--g2),transparent); }
+.stat-n { font-family:var(--font-head); font-size:1.5rem; font-weight:900; color:var(--g1); line-height:1; }
+.stat-l { font-size:0.62rem; color:var(--text2); font-weight:600; margin-top:3px; text-transform:uppercase; letter-spacing:0.5px; }
+
+/* ===== NEWS CARDS ===== */
+.news-grid { display:flex; flex-direction:column; gap:12px; }
+
+.news-card {
+  background:var(--wc-card);
+  border:1.5px solid var(--wc-border);
+  border-radius:var(--radius-lg);
+  overflow:hidden; cursor:pointer;
+  transition:all 0.25s;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+  position:relative;
+  animation:cardIn 0.4s ease both;
+}
+.news-card:nth-child(2){animation-delay:0.05s}
+.news-card:nth-child(3){animation-delay:0.1s}
+.news-card:nth-child(4){animation-delay:0.15s}
+.news-card:nth-child(5){animation-delay:0.2s}
+@keyframes cardIn { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.news-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--wc-border2); }
+.news-card.selected { border-color:var(--g2); box-shadow:0 0 0 2px var(--g2), var(--shadow-lg); }
+
+.card-img-wrap { position:relative; }
+.card-img { width:100%; height:180px; object-fit:cover; display:block; background:var(--wc-bg3); }
+.card-img-ph { width:100%; height:180px; display:flex; align-items:center; justify-content:center; font-size:3.5rem; background:linear-gradient(135deg,var(--wc-bg2),var(--wc-bg3)); }
+.card-press-badge {
+  position:absolute; top:10px; left:10px;
+  background:rgba(0,0,0,0.75); backdrop-filter:blur(8px);
+  color:#fff; font-size:0.65rem; font-weight:700;
+  padding:3px 9px; border-radius:20px;
+  display:flex; align-items:center; gap:4px;
+  text-transform:uppercase; letter-spacing:0.3px;
+}
+.card-cat-badge {
+  position:absolute; bottom:10px; left:10px;
+  font-size:0.65rem; font-weight:700; padding:4px 10px;
+  border-radius:20px; text-transform:uppercase; letter-spacing:0.3px;
+  color:#fff;
+}
+.card-selected-tick {
+  position:absolute; top:10px; right:10px;
+  width:28px; height:28px; border-radius:50%;
+  background:var(--g2); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.9rem; font-weight:800;
+  opacity:0; transform:scale(0); transition:all 0.2s;
+}
+.news-card.selected .card-selected-tick { opacity:1; transform:scale(1); }
+.card-body { padding:14px 16px; }
+.card-source-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.card-source { font-size:0.7rem; color:var(--text2); font-weight:600; display:flex; align-items:center; gap:5px; }
+.card-source-dot { width:6px; height:6px; border-radius:50%; background:var(--g2); }
+.card-time { font-size:0.68rem; color:var(--text3); }
+.card-title {
+  font-family:var(--font-head); font-size:1rem; font-weight:700;
+  line-height:1.42; color:var(--text); margin-bottom:8px;
+}
+.card-desc { font-size:0.82rem; color:var(--text2); line-height:1.6; margin-bottom:10px;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.card-footer { display:flex; align-items:center; justify-content:space-between; }
+.card-trending { display:flex; align-items:center; gap:4px; font-size:0.7rem; color:var(--text3); font-weight:600; }
+.card-select-btn {
+  display:flex; align-items:center; gap:5px;
+  background:var(--g-soft); border:1px solid var(--wc-border2);
+  border-radius:20px; padding:5px 12px;
+  font-size:0.72rem; font-weight:700; color:var(--g1); cursor:pointer;
+  transition:all 0.2s;
+}
+.news-card.selected .card-select-btn { background:var(--g2); border-color:var(--g2); color:#fff; }
+
+/* ===== 2-WEEK ARCHIVE INFO ===== */
+.archive-badge {
+  display:inline-flex; align-items:center; gap:5px;
+  background:var(--gold-soft); border:1px solid rgba(200,134,10,0.2);
+  border-radius:20px; padding:3px 10px;
+  font-size:0.65rem; font-weight:700; color:var(--gold);
+}
+
+/* ===== PREPARED POSTS SECTION ===== */
+.prepared-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:12px;
+}
+.prep-title { font-family:var(--font-head); font-size:1.1rem; font-weight:700; color:var(--text); }
+.prep-count { background:var(--g-soft); border:1px solid var(--wc-border2); border-radius:20px; padding:4px 12px; font-size:0.75rem; font-weight:700; color:var(--g1); }
+
+.prep-card {
+  background:var(--wc-card); border:1.5px solid var(--wc-border);
+  border-radius:var(--radius-lg); overflow:hidden;
+  margin-bottom:14px; box-shadow:var(--shadow);
+  transition:all 0.2s;
+}
+.prep-card:hover { box-shadow:var(--shadow-lg); }
+
+.prep-card-header {
+  padding:14px 16px;
+  display:flex; align-items:center; gap:12px;
+  border-bottom:1px solid var(--wc-border);
+  position:relative; overflow:hidden;
+}
+.prep-card-header::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(0,153,77,0.05),transparent);
+  pointer-events:none;
+}
+/* Safeer avatar as watermark in post header */
+.prep-watermark {
+  position:absolute; right:-10px; top:-10px;
+  width:70px; height:70px; border-radius:50%;
+  overflow:hidden; opacity:0.08;
+  pointer-events:none;
+}
+.prep-watermark img { width:100%; height:100%; object-fit:cover; }
+
+.prep-plat-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+.prep-plat-icon.fb  { background:rgba(24,119,242,0.1); }
+.prep-plat-icon.ig  { background:rgba(225,48,108,0.1); }
+.prep-plat-icon.tw  { background:rgba(29,161,242,0.1); }
+.prep-acc { flex:1; min-width:0; }
+.prep-acc-name { font-weight:700; font-size:0.9rem; color:var(--text); }
+.prep-acc-sub { font-size:0.7rem; color:var(--text2); margin-top:1px; }
+.prep-actions-top { display:flex; gap:6px; }
+.mini-btn {
+  width:32px; height:32px; border-radius:8px;
+  border:1px solid var(--wc-border2); background:var(--wc-card2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.9rem; cursor:pointer; transition:all 0.2s;
+}
+.mini-btn:hover { background:var(--g-soft); border-color:var(--g2); }
+
+/* POST CONTENT WITH SAFEER BG */
+.prep-post-body {
+  position:relative; min-height:120px;
+  padding:14px 16px;
+}
+.prep-post-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 90% 50%, rgba(0,153,77,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 10% 50%, rgba(0,200,100,0.03) 0%, transparent 50%);
+  pointer-events:none;
+}
+.prep-post-bg-avatar {
+  position:absolute; right:12px; bottom:8px;
+  width:55px; height:55px; border-radius:50%;
+  overflow:hidden; opacity:0.07; pointer-events:none;
+}
+.prep-post-bg-avatar img { width:100%; height:100%; object-fit:cover; }
+.prep-textarea {
+  width:100%; min-height:160px; background:transparent;
+  border:none; outline:none; resize:vertical;
+  font-family:var(--font-ui); font-size:0.88rem;
+  line-height:1.75; color:var(--text);
+  position:relative; z-index:1;
+}
+.prep-textarea::placeholder { color:var(--text3); }
+
+.prep-img-preview { width:100%; border-radius:var(--radius); margin-top:10px; display:none; }
+.prep-img-preview.show { display:block; }
+
+.prep-footer {
+  padding:10px 16px 12px;
+  display:flex; align-items:center; gap:8px;
+  border-top:1px solid var(--wc-border);
+  flex-wrap:wrap;
+}
+.pf-btn {
+  flex:1; min-width:70px; padding:10px 8px;
+  border-radius:10px; border:none;
+  font-family:var(--font-ui); font-size:0.75rem; font-weight:700;
+  cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; justify-content:center; gap:4px;
+}
+.pf-copy   { background:linear-gradient(135deg,var(--g1),var(--g2)); color:#fff; box-shadow:0 3px 12px var(--g-glow); }
+.pf-redo   { background:var(--wc-bg2); color:var(--text2); border:1px solid var(--wc-border2); }
+.pf-improve{ background:var(--gold-soft); color:var(--gold); border:1px solid rgba(200,134,10,0.2); }
+.pf-img    { background:var(--wc-bg2); color:var(--text2); border:1px solid var(--wc-border2); }
+.pf-btn:hover { transform:translateY(-2px); }
+
+/* ===== PLATFORM TOGGLE TABS ===== */
+.plat-tabs { display:flex; gap:6px; margin-bottom:14px; }
+.plat-tab {
+  flex:1; padding:10px 6px; border-radius:12px;
+  border:1.5px solid var(--wc-border2);
+  background:var(--wc-card); color:var(--text2);
+  font-family:var(--font-ui); font-size:0.75rem; font-weight:700;
+  cursor:pointer; transition:all 0.2s; text-align:center;
+}
+.plat-tab:hover { border-color:var(--g2); color:var(--g1); }
+.plat-tab.active.fb  { background:#1877F2; border-color:#1877F2; color:#fff; }
+.plat-tab.active.ig  { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); border-color:#e1306c; color:#fff; }
+.plat-tab.active.tw  { background:#1DA1F2; border-color:#1DA1F2; color:#fff; }
+
+/* ===== GENERATE BTN ===== */
+.gen-btn {
+  width:100%; padding:16px;
+  background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 60%,var(--g3) 100%);
+  border:none; border-radius:var(--radius);
+  font-family:var(--font-head); font-size:1rem; font-weight:700;
+  color:#fff; cursor:pointer; transition:all 0.25s;
+  box-shadow:0 6px 24px var(--g-glow);
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin-bottom:12px; letter-spacing:0.3px;
+  position:relative; overflow:hidden;
+}
+.gen-btn::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);
+  pointer-events:none;
+}
+.gen-btn:hover { transform:translateY(-3px); box-shadow:0 10px 32px rgba(0,153,77,0.3); }
+.gen-btn:active { transform:scale(0.98); }
+.gen-btn.gold { background:linear-gradient(135deg,var(--gold),var(--gold2)); box-shadow:0 6px 24px var(--gold-soft); }
+
+/* ===== CHAT ===== */
+.chat-wrap { display:flex; flex-direction:column; height:calc(100dvh - 210px); min-height:380px; }
+.chat-msgs { flex:1; overflow-y:auto; padding:6px 0; display:flex; flex-direction:column; gap:10px; scrollbar-width:none; }
+.chat-msgs::-webkit-scrollbar { display:none; }
+.msg { display:flex; gap:9px; max-width:88%; }
+.msg.bot { align-self:flex-start; }
+.msg.user { align-self:flex-end; flex-direction:row-reverse; }
+.msg-av {
+  width:32px; height:32px; border-radius:50%;
+  overflow:hidden; flex-shrink:0; border:1.5px solid var(--wc-border2);
+  background:var(--wc-bg2);
+}
+.msg.bot .msg-av { border-color:var(--g2); }
+.msg-av img { width:100%; height:100%; object-fit:cover; }
+.msg-bub {
+  padding:11px 14px; border-radius:16px;
+  font-size:0.87rem; line-height:1.68; word-break:break-word;
+}
+.msg.bot .msg-bub { background:var(--wc-card); border:1px solid var(--wc-border2); color:var(--text); border-bottom-left-radius:4px; box-shadow:var(--shadow); }
+.msg.user .msg-bub { background:linear-gradient(135deg,var(--g1),var(--g2)); color:#fff; border-bottom-right-radius:4px; }
+.msg-ts { font-size:0.62rem; color:var(--text3); margin-top:3px; }
+.msg.user .msg-ts { text-align:right; }
+
+.typing { display:flex; gap:4px; padding:11px 14px; background:var(--wc-card); border:1px solid var(--wc-border2); border-radius:16px; border-bottom-left-radius:4px; width:fit-content; box-shadow:var(--shadow); }
+.td { width:6px; height:6px; background:var(--text3); border-radius:50%; animation:td 1.2s ease infinite; }
+.td:nth-child(2){animation-delay:0.2s} .td:nth-child(3){animation-delay:0.4s}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-7px);opacity:1}}
+
+.quick-chips { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px; }
+.chip {
+  background:var(--wc-card); border:1px solid var(--wc-border2);
+  border-radius:20px; padding:7px 13px;
+  font-size:0.75rem; font-weight:600; color:var(--text2);
+  cursor:pointer; transition:all 0.2s;
+}
+.chip:hover { background:var(--g-soft); border-color:var(--g2); color:var(--g1); }
+
+.chat-bar { display:flex; gap:9px; padding:10px 0; border-top:1px solid var(--wc-border); margin-top:8px; }
+.chat-in {
+  flex:1; background:var(--wc-card); border:1.5px solid var(--wc-border2);
+  border-radius:24px; padding:11px 18px;
+  font-family:var(--font-ui); font-size:0.88rem;
+  color:var(--text); outline:none; transition:border-color 0.2s;
+}
+.chat-in:focus { border-color:var(--g2); }
+.chat-in::placeholder { color:var(--text3); }
+.chat-send {
+  width:44px; height:44px; border-radius:50%; flex-shrink:0;
+  background:linear-gradient(135deg,var(--g1),var(--g2));
+  border:none; color:#fff; font-size:1rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.2s; box-shadow:0 3px 12px var(--g-glow);
+}
+.chat-send:hover { transform:scale(1.07); }
+
+/* ===== ACCOUNTS PAGE ===== */
+.acc-card {
+  background:var(--wc-card); border:1.5px solid var(--wc-border);
+  border-radius:var(--radius-lg); padding:18px;
+  margin-bottom:12px; box-shadow:var(--shadow);
+}
+.acc-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.acc-plat { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; }
+.acc-plat.fb  { background:rgba(24,119,242,0.1); }
+.acc-plat.ig  { background:rgba(225,48,108,0.1); }
+.acc-plat.tw  { background:rgba(29,161,242,0.1); }
+.acc-plat-name { font-family:var(--font-head); font-size:1rem; font-weight:700; }
+.acc-plat-sub { font-size:0.7rem; color:var(--text2); }
+.acc-input {
+  width:100%; padding:11px 14px; margin-bottom:8px;
+  background:var(--wc-bg2); border:1.5px solid var(--wc-border2);
+  border-radius:10px; font-family:var(--font-ui); font-size:0.88rem;
+  color:var(--text); outline:none; transition:border-color 0.2s;
+}
+.acc-input:focus { border-color:var(--g2); }
+.acc-input::placeholder { color:var(--text3); }
+.acc-save {
+  width:100%; padding:12px; border-radius:10px;
+  background:var(--g-soft); border:1.5px solid var(--wc-border2);
+  font-family:var(--font-ui); font-size:0.88rem; font-weight:700;
+  color:var(--g1); cursor:pointer; transition:all 0.2s;
+}
+.acc-save:hover { background:var(--g1); color:#fff; }
+.connected-tag {
+  display:inline-flex; align-items:center; gap:5px; margin-top:8px;
+  background:rgba(0,153,77,0.08); border:1px solid rgba(0,153,77,0.2);
+  border-radius:20px; padding:4px 12px;
+  font-size:0.72rem; font-weight:700; color:var(--g1);
+}
+
+/* ===== LOADING ===== */
+.loader-box { text-align:center; padding:40px 20px; display:none; }
+.loader-box.show { display:block; }
+.loader-ring {
+  width:44px; height:44px; margin:0 auto 14px;
+  border:3px solid var(--wc-bg3); border-top-color:var(--g2);
+  border-radius:50%; animation:spin 0.85s linear infinite;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+.loader-t { font-family:var(--font-head); font-size:0.95rem; font-weight:700; color:var(--text); }
+.loader-s { font-size:0.78rem; color:var(--text2); margin-top:4px; }
+
+/* ===== EMPTY ===== */
+.empty { text-align:center; padding:48px 20px; }
+.empty-e { font-size:2.8rem; margin-bottom:12px; }
+.empty-t { font-family:var(--font-head); font-size:1rem; font-weight:700; margin-bottom:5px; }
+.empty-d { font-size:0.82rem; color:var(--text2); line-height:1.55; }
+
+/* ===== SECTION HEADER ===== */
+.sec-head { display:flex; align-items:center; justify-content:space-between; margin:18px 0 12px; }
+.sec-title {
+  font-family:var(--font-head); font-size:1.05rem; font-weight:700;
+  color:var(--text); display:flex; align-items:center; gap:8px;
+}
+.sec-action { font-size:0.8rem; font-weight:700; color:var(--g2); cursor:pointer; }
+
+/* ===== INFO BANNER ===== */
+.info-note {
+  background:rgba(0,153,77,0.06); border:1px solid rgba(0,153,77,0.15);
+  border-radius:10px; padding:11px 13px;
+  font-size:0.78rem; color:var(--text2); margin-bottom:13px;
+  display:flex; gap:8px; align-items:flex-start; line-height:1.55;
+}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+  width:100%; max-width:480px;
+  background:rgba(244,250,246,0.95);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--wc-border2);
+  display:flex; z-index:150;
+  padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -4px 20px rgba(0,100,50,0.08);
+}
+.bnav {
+  flex:1; padding:11px 4px 9px;
+  border:none; background:transparent;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  cursor:pointer; color:var(--text3);
+  font-family:var(--font-ui); font-size:0.58rem; font-weight:700;
+  transition:all 0.2s; text-transform:uppercase; letter-spacing:0.5px;
+}
+.bnav-ic { font-size:1.2rem; transition:transform 0.2s; }
+.bnav.active { color:var(--g1); }
+.bnav.active .bnav-ic { transform:translateY(-2px); filter:drop-shadow(0 2px 6px var(--g-glow)); }
+
+/* ===== TOAST ===== */
+.toast-wrap { position:fixed; bottom:85px; left:50%; transform:translateX(-50%); z-index:999; pointer-events:none; }
+.toast {
+  background:var(--wc-card); border:1px solid var(--wc-border2);
+  color:var(--text); padding:11px 22px; border-radius:30px;
+  font-size:0.83rem; font-weight:600; opacity:0;
+  transform:translateY(12px); transition:all 0.3s; white-space:nowrap;
+  box-shadow:var(--shadow-lg); backdrop-filter:blur(20px);
+}
+.toast.show { opacity:1; transform:translateY(0); }
+
+/* ===== HIDDEN INPUT ===== */
+.hidden { display:none !important; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--wc-border2); border-radius:4px; }
+</style>
+</head>
+<body>
+
+<!-- ============================
+     SPLASH SCREEN
+     ============================ -->
+<div id="splash">
+  <div class="sp-avatar">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e8f5ee'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='42'%3E🎓%3C/text%3E%3C/svg%3E" id="splashAvatarImg" alt="Safeer">
+  </div>
+  <div class="sp-flag">🇵🇰</div>
+  <div class="sp-name">Safeer Posting</div>
+  <div class="sp-tag">Pakistan Education &amp; Jobs Agent</div>
+  <div class="sp-bar"><div class="sp-fill"></div></div>
+</div>
+
+<!-- ============================
+     SIDEBAR (Desktop)
+     ============================ -->
+<div class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-avatar"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e8f5ee'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='42'%3E🎓%3C/text%3E%3C/svg%3E" id="sbAvatarImg" alt="Safeer"></div>
+    <div><div class="sb-brand-name">Safeer Posting</div><div class="sb-brand-sub">🇵🇰 Pakistan Education Agent</div></div>
+  </div>
+  <div class="sb-section">Main</div>
+  <div>
+    <button class="sb-btn active" onclick="goto('home',this)"><span class="sb-icon">🏠</span> Dashboard</button>
+    <button class="sb-btn" onclick="goto('news',this)"><span class="sb-icon">📰</span> News Feed</button>
+    <button class="sb-btn" onclick="goto('prepared',this)"><span class="sb-icon">✍️</span> Prepared Posts</button>
+    <button class="sb-btn" onclick="goto('editor',this)"><span class="sb-icon">🎨</span> Post Editor</button>
+    <button class="sb-btn" onclick="goto('chat',this)"><span class="sb-icon">🤖</span> AI Assistant</button>
+    <div class="sb-section">Settings</div>
+    <button class="sb-btn" onclick="goto('accounts',this)"><span class="sb-icon">🔗</span> Social Accounts</button>
+  </div>
+  <div class="sb-timer" id="sbTimer">
+    <div class="sb-timer-label">⏱ Next Auto-Refresh</div>
+    <div class="sb-timer-val" id="sbTimerVal">2:00:00</div>
+    <div class="sb-timer-sub">Posts prepared every 2 hours</div>
+  </div>
+</div>
+
+<!-- ============================
+     APP
+     ============================ -->
+<div class="app">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-inner">
+      <div class="tb-left">
+        <div class="tb-avatar"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e8f5ee'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='42'%3E🎓%3C/text%3E%3C/svg%3E" id="tbAvatarImg" alt="Safeer"></div>
+        <div>
+          <div class="tb-greet" id="tbGreet">Good Morning ☀️</div>
+          <div class="tb-name">Safeer Posting 🇵🇰</div>
+        </div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-timer-pill">⏱ <span id="tbTimer">2:00:00</span></div>
+        <button class="refresh-btn" onclick="doRefresh()" id="refreshBtn"><span id="refreshIc">🔄</span> Refresh</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ========================
+         HOME PAGE
+         ======================== -->
+    <div class="page active" id="page-home">
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-n" id="stNews">—</div><div class="stat-l">News</div></div>
+        <div class="stat-card"><div class="stat-n" id="stPosts">0</div><div class="stat-l">Posts</div></div>
+        <div class="stat-card"><div class="stat-n" id="stJobs">0</div><div class="stat-l">Jobs</div></div>
+        <div class="stat-card"><div class="stat-n" id="stArchive">0</div><div class="stat-l">Archive</div></div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title">🔥 Latest News</div>
+        <span class="sec-action" onclick="goto('news')">See All →</span>
+      </div>
+
+      <div class="cat-scroll">
+        <div class="cat-row">
+          <div class="cat-chip active" onclick="filterCat('all',this)">🌐 All</div>
+          <div class="cat-chip exam" onclick="filterCat('exam',this)">📝 Exams</div>
+          <div class="cat-chip board" onclick="filterCat('board',this)">📊 Board</div>
+          <div class="cat-chip jobs" onclick="filterCat('jobs',this)">💼 Jobs</div>
+          <div class="cat-chip scholar" onclick="filterCat('scholar',this)">🎓 Scholarships</div>
+          <div class="cat-chip admit" onclick="filterCat('admit',this)">🏛 Admissions</div>
+        </div>
+      </div>
+
+      <div class="loader-box show" id="homeLoad">
+        <div class="loader-ring"></div>
+        <div class="loader-t">Fetching Latest Pakistan News...</div>
+        <div class="loader-s">MDCAT • ECAT • Board • Jobs • HEC • Scholarships</div>
+      </div>
+      <div class="news-grid" id="homeGrid"></div>
+
+      <div class="sec-head" style="margin-top:20px">
+        <div class="sec-title">⚡ Quick Actions</div>
+      </div>
+      <button class="gen-btn" onclick="goto('prepared'); setTimeout(genAllPosts,200)">✨ Generate Posts for All News Now</button>
+      <button class="gen-btn gold" onclick="goto('chat')">🤖 Ask AI Assistant</button>
+    </div>
+
+    <!-- ========================
+         NEWS PAGE
+         ======================== -->
+    <div class="page" id="page-news">
+      <div class="info-note">💡 Tap any news card to select it. Selected news will be used to write your social media posts.</div>
+      <div class="cat-scroll" style="margin-bottom:12px">
+        <div class="cat-row">
+          <div class="cat-chip active" onclick="filterCat2('all',this)">🌐 All</div>
+          <div class="cat-chip exam" onclick="filterCat2('exam',this)">📝 Exams</div>
+          <div class="cat-chip board" onclick="filterCat2('board',this)">📊 Board</div>
+          <div class="cat-chip jobs" onclick="filterCat2('jobs',this)">💼 Jobs</div>
+          <div class="cat-chip scholar" onclick="filterCat2('scholar',this)">🎓 Scholarships</div>
+          <div class="cat-chip admit" onclick="filterCat2('admit',this)">🏛 Admissions</div>
+        </div>
+      </div>
+      <div class="loader-box" id="newsLoad">
+        <div class="loader-ring"></div>
+        <div class="loader-t">Loading Education &amp; Jobs News...</div>
+        <div class="loader-s">Searching Pakistan 🇵🇰</div>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+
+    <!-- ========================
+         PREPARED POSTS PAGE
+         ======================== -->
+    <div class="page" id="page-prepared">
+      <div class="info-note">📋 AI prepares fresh posts every 2 hours. Posts stay for 14 days then auto-delete. Newest on top.</div>
+      <div class="plat-tabs">
+        <button class="plat-tab fb active" onclick="switchPlat('fb',this)">📘 Facebook</button>
+        <button class="plat-tab ig" onclick="switchPlat('ig',this)">📸 Instagram</button>
+        <button class="plat-tab tw" onclick="switchPlat('tw',this)">🐦 Twitter</button>
+      </div>
+      <div class="loader-box" id="prepLoad">
+        <div class="loader-ring"></div>
+        <div class="loader-t">Preparing Beautiful Posts...</div>
+        <div class="loader-s">AI is writing with full power 🎨</div>
+      </div>
+      <div id="preparedList"></div>
+      <button class="gen-btn" onclick="genAllPosts()">🚀 Generate New Posts from Selected News</button>
+    </div>
+
+    <!-- ========================
+         POST EDITOR PAGE
+         ======================== -->
+    <div class="page" id="page-editor">
+      <div class="info-note">✏️ Write your own post here or edit any AI post. Add images, format text, use all tools.</div>
+      <div class="prep-card">
+        <div class="prep-card-header">
+          <div class="prep-watermark"><img src="" id="edWatermark" alt=""></div>
+          <div class="prep-plat-icon fb" id="edIcon">📘</div>
+          <div class="prep-acc">
+            <div class="prep-acc-name" id="edPlatName">Facebook Post</div>
+            <div class="prep-acc-sub">Custom post editor</div>
+          </div>
+          <div class="prep-actions-top">
+            <div class="mini-btn" title="Add image" onclick="document.getElementById('edImgInput').click()">🖼</div>
+            <div class="mini-btn" title="Clear" onclick="clearEditor()">🗑</div>
+          </div>
+        </div>
+        <div class="prep-post-body">
+          <div class="prep-post-bg"></div>
+          <div class="prep-post-bg-avatar"><img src="" id="edBgAvatar" alt=""></div>
+          <textarea class="prep-textarea" id="edTextarea" placeholder="Write your own post here... or paste from AI prepared posts above.&#10;&#10;You can also ask AI to write for you in the AI Chat tab!"></textarea>
+          <img class="prep-img-preview" id="edImgPreview" alt="Post image">
+        </div>
+        <div class="prep-footer">
+          <div class="plat-tabs" style="margin:0 0 10px;width:100%">
+            <button class="plat-tab fb active" onclick="switchEdPlat('fb',this)">📘</button>
+            <button class="plat-tab ig" onclick="switchEdPlat('ig',this)">📸</button>
+            <button class="plat-tab tw" onclick="switchEdPlat('tw',this)">🐦</button>
+          </div>
+          <button class="pf-btn pf-copy" onclick="copyEditorPost()">📋 Copy</button>
+          <button class="pf-btn pf-improve" onclick="aiImproveEditor()">✨ AI Improve</button>
+          <button class="pf-btn pf-img" onclick="document.getElementById('edImgInput').click()">🖼 Image</button>
+        </div>
+      </div>
+      <input type="file" id="edImgInput" accept="image/*" class="hidden" onchange="loadEditorImg(event)">
+      <input type="file" id="userAvatarInput" accept="image/*" class="hidden" onchange="loadUserAvatar(event)">
+
+      <div class="sec-head">
+        <div class="sec-title">👤 Your Profile Photo</div>
+      </div>
+      <div style="background:var(--wc-card);border:1.5px solid var(--wc-border);border-radius:var(--radius);padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:14px">
+        <div style="width:60px;height:60px;border-radius:50%;overflow:hidden;border:2px solid var(--g2);background:var(--wc-bg2);flex-shrink:0">
+          <img src="" id="profilePreview" style="width:100%;height:100%;object-fit:cover" alt="">
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:4px">Set your photo</div>
+          <div style="font-size:0.75rem;color:var(--text2)">Appears as watermark in posts</div>
+        </div>
+        <button class="pf-btn pf-copy" style="flex:0;white-space:nowrap;padding:10px 14px" onclick="document.getElementById('userAvatarInput').click()">Upload Photo</button>
+      </div>
+    </div>
+
+    <!-- ========================
+         CHAT PAGE
+         ======================== -->
+    <div class="page" id="page-chat">
+      <div class="quick-chips">
+        <div class="chip" onclick="qc('Write a better title for my post')">💡 Better title</div>
+        <div class="chip" onclick="qc('Add more emojis and make it viral')">😊 More emojis</div>
+        <div class="chip" onclick="qc('Make the post shorter and punchier')">✂️ Shorter</div>
+        <div class="chip" onclick="qc('Add 30 trending Pakistan education hashtags')">🏷 Hashtags</div>
+        <div class="chip" onclick="qc('Latest MDCAT 2025 updates?')">📝 MDCAT</div>
+        <div class="chip" onclick="qc('Latest Pakistan government jobs 2025?')">💼 Jobs</div>
+        <div class="chip" onclick="qc('HEC scholarships 2025 details?')">🎓 HEC</div>
+        <div class="chip" onclick="qc('Motivational quote for Pakistani students in Urdu')">🌟 Motivation</div>
+      </div>
+      <div class="chat-wrap">
+        <div class="chat-msgs" id="chatMsgs">
+          <div class="msg bot">
+            <div class="msg-av"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e8f5ee'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='42'%3E🤖%3C/text%3E%3C/svg%3E" id="chatBotAv" alt="AI"></div>
+            <div>
+              <div class="msg-bub">السلام علیکم Safeer! 👋<br><br>
+I'm your <strong>Safeer AI</strong> — ready to help you with:<br><br>
+📰 Latest Pakistan education &amp; jobs news<br>
+✍️ Write &amp; improve your posts<br>
+💡 Titles, hashtags, captions<br>
+🎓 MDCAT, ECAT, Board, HEC, NTS<br>
+💼 Government jobs announcements<br><br>
+Kya help chahiye aaj? 🇵🇰</div>
+              <div class="msg-ts">Now</div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-bar">
+          <input class="chat-in" id="chatIn" placeholder="Ask about Pakistan education, jobs, posts..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="chat-send" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================
+         ACCOUNTS PAGE
+         ======================== -->
+    <div class="page" id="page-accounts">
+      <div class="info-note">🔗 Save your social media links. When post is ready, tap Share to open that platform and just paste!</div>
+
+      <div class="acc-card">
+        <div class="acc-head">
+          <div class="acc-plat fb">📘</div>
+          <div><div class="acc-plat-name">Facebook</div><div class="acc-plat-sub">Your page or profile link</div></div>
+        </div>
+        <input class="acc-input" id="fbUrl" placeholder="https://facebook.com/yourpage" type="url">
+        <input class="acc-input" id="fbName" placeholder="Page name e.g. Safeer Education">
+        <button class="acc-save" onclick="saveAcc('fb')">✓ Save Facebook</button>
+        <div id="fbStatus"></div>
+      </div>
+
+      <div class="acc-card">
+        <div class="acc-head">
+          <div class="acc-plat ig">📸</div>
+          <div><div class="acc-plat-name">Instagram</div><div class="acc-plat-sub">Your profile link</div></div>
+        </div>
+        <input class="acc-input" id="igUrl" placeholder="https://instagram.com/yourprofile" type="url">
+        <input class="acc-input" id="igName" placeholder="Username e.g. @safeeredu">
+        <button class="acc-save" onclick="saveAcc('ig')">✓ Save Instagram</button>
+        <div id="igStatus"></div>
+      </div>
+
+      <div class="acc-card">
+        <div class="acc-head">
+          <div class="acc-plat tw">🐦</div>
+          <div><div class="acc-plat-name">Twitter / X</div><div class="acc-plat-sub">Your profile link</div></div>
+        </div>
+        <input class="acc-input" id="twUrl" placeholder="https://twitter.com/yourhandle" type="url">
+        <input class="acc-input" id="twName" placeholder="Handle e.g. @SafeerPosts">
+        <button class="acc-save" onclick="saveAcc('tw')">✓ Save Twitter</button>
+        <div id="twStatus"></div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="bnav active" onclick="goto('home',this)" id="bn-home"><span class="bnav-ic">🏠</span>Home</button>
+    <button class="bnav" onclick="goto('news',this)" id="bn-news"><span class="bnav-ic">📰</span>News</button>
+    <button class="bnav" onclick="goto('prepared',this)" id="bn-prepared"><span class="bnav-ic">✍️</span>Posts</button>
+    <button class="bnav" onclick="goto('editor',this)" id="bn-editor"><span class="bnav-ic">🎨</span>Editor</button>
+    <button class="bnav" onclick="goto('chat',this)" id="bn-chat"><span class="bnav-ic">🤖</span>AI</button>
+    <button class="bnav" onclick="goto('accounts',this)" id="bn-accounts"><span class="bnav-ic">🔗</span>Accounts</button>
+  </div>
+</div>
+
+<div class="toast-wrap"><div class="toast" id="toast"></div></div>
+
+<!-- Hidden image inputs for post cards -->
+<input type="file" id="globalImgInput" accept="image/*" class="hidden">
+
+<script>
+/* =====================================================
+   SAFEER POSTING — FULL ENGINE
+   ===================================================== */
+
+// ─── KEYS ───────────────────────────────────────────
+const K = {
+  gemini:   'AIzaSyCNhBrjxT-En4WevDswcGARAJT_po0wOZk',
+  groq:     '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',
+  newsdata: 'pub_da5d217041994362bb78f981b64a4f04',
+  gnews:    'dc6559588f28b3a02d6141074100f29f',
+  pexels:   'HYKFBLXkW4MGHlO0GsTPUd3IC3rnRpkTcJBXh1ixHPh1226Cry23pURL'
+};
+
+// ─── STATE ──────────────────────────────────────────
+let allNews     = [];
+let selected    = new Set();
+let prepPosts   = [];          // {id, plat, text, newsId, cat, time, img}
+let chatHist    = [];
+let curPlat     = 'fb';
+let curEdPlat   = 'fb';
+let activeCat   = 'all';
+let activeCat2  = 'all';
+let accs        = {fb:{url:'',name:''},ig:{url:'',name:''},tw:{url:'',name:''}};
+let userAvatar  = null;        // base64 user photo
+let autoTimer   = 7200;        // 2 hours in seconds
+let timerInterval;
+
+// ─── CAT CONFIG ─────────────────────────────────────
+const CAT_CFG = {
+  MDCAT:      { color:'#1565C0', icon:'🏥', key:'exam' },
+  ECAT:       { color:'#1565C0', icon:'⚙️', key:'exam' },
+  'Entry Test':{ color:'#1565C0', icon:'📝', key:'exam' },
+  NTS:        { color:'#1565C0', icon:'📋', key:'exam' },
+  Results:    { color:'#6A1B9A', icon:'📊', key:'board' },
+  Board:      { color:'#6A1B9A', icon:'🏫', key:'board' },
+  Jobs:       { color:'#E65100', icon:'💼', key:'jobs' },
+  Scholarship:{ color:'#00695C', icon:'🎓', key:'scholar' },
+  Admission:  { color:'#AD1457', icon:'🏛', key:'admit' },
+  HEC:        { color:'#2E7D32', icon:'🏛', key:'admit' },
+  General:    { color:'#455A64', icon:'📰', key:'general' }
+};
+
+// ─── BOOT ───────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const sp = document.getElementById('splash');
+    sp.style.opacity = '0';
+    setTimeout(() => sp.remove(), 700);
+  }, 2600);
+  setGreeting();
+  loadStorage();
+  fetchNews();
+  startTimer();
+});
+
+function setGreeting() {
+  const h = new Date().getHours();
+  document.getElementById('tbGreet').textContent =
+    h < 12 ? 'Good Morning ☀️ Safeer!' :
+    h < 17 ? 'Good Afternoon 🌤️ Safeer!' : 'Good Evening 🌙 Safeer!';
+}
+
+// ─── TIMER ──────────────────────────────────────────
+function startTimer() {
+  timerInterval = setInterval(() => {
+    autoTimer--;
+    if (autoTimer <= 0) {
+      autoTimer = 7200;
+      fetchNews();
+      showToast('🔄 Auto-refresh! New posts ready!');
+    }
+    const h = String(Math.floor(autoTimer/3600)).padStart(2,'0');
+    const m = String(Math.floor((autoTimer%3600)/60)).padStart(2,'0');
+    const s = String(autoTimer%60).padStart(2,'0');
+    const val = `${h}:${m}:${s}`;
+    const tb = document.getElementById('tbTimer');
+    const sb = document.getElementById('sbTimerVal');
+    if (tb) tb.textContent = val;
+    if (sb) sb.textContent = val;
+  }, 1000);
+}
+
+// ─── NAVIGATION ─────────────────────────────────────
+function goto(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.bnav').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.sb-btn').forEach(b => b.classList.remove('active'));
+  const bn = document.getElementById('bn-' + id);
+  if (bn) bn.classList.add('active');
+  if (el && el.classList.contains('sb-btn')) el.classList.add('active');
+  if (id === 'prepared') renderPrepared();
+}
+
+// ─── FETCH NEWS ─────────────────────────────────────
+const QUERIES = {
+  edu:  ['Pakistan MDCAT 2025','Pakistan board result 2025','HEC Pakistan scholarship 2025','ECAT Pakistan 2025','Pakistan education news'],
+  jobs: ['Pakistan government jobs 2025','PPSC FPSC jobs Pakistan','Pakistan army navy jobs 2025','Federal government jobs Pakistan']
+};
+
+async function fetchNews() {
+  setLoad('homeLoad',true); setLoad('newsLoad',true);
+  allNews = [];
+  const rIc = document.getElementById('refreshIc');
+  rIc.style.animation = 'spin 0.8s linear infinite';
+
+  try {
+    const qEdu  = QUERIES.edu[Math.floor(Math.random()*QUERIES.edu.length)];
+    const qJobs = QUERIES.jobs[Math.floor(Math.random()*QUERIES.jobs.length)];
+    const [r1,r2,r3] = await Promise.allSettled([
+      fromNewsData(qEdu),
+      fromGNews(qEdu),
+      fromNewsData(qJobs)
+    ]);
+    if (r1.status==='fulfilled') allNews.push(...r1.value);
+    if (r2.status==='fulfilled') allNews.push(...r2.value);
+    if (r3.status==='fulfilled') allNews.push(...r3.value);
+    dedup();
+    if (!allNews.length) allNews = fallback();
+    await enrichImages();
+  } catch(e) { allNews = fallback(); }
+
+  // Auto-clean old posts (2 weeks)
+  cleanOldPosts();
+  renderHomeGrid(); renderNewsGrid();
+  updateStats();
+  setLoad('homeLoad',false); setLoad('newsLoad',false);
+  rIc.style.animation = '';
+  showToast('✅ News updated — ' + allNews.length + ' articles!');
+}
+
+async function doRefresh() { autoTimer = 7200; await fetchNews(); }
+
+async function fromNewsData(q) {
+  const r = await fetch(`https://newsdata.io/api/1/news?apikey=${K.newsdata}&q=${encodeURIComponent(q)}&country=pk&language=en`);
+  const d = await r.json();
+  return (d.results||[]).slice(0,5).map(a=>mkNews(a,'newsdata'));
+}
+
+async function fromGNews(q) {
+  const r = await fetch(`https://gnews.io/api/v4/search?q=${encodeURIComponent(q)}&lang=en&country=pk&max=5&apikey=${K.gnews}`);
+  const d = await r.json();
+  return (d.articles||[]).slice(0,5).map(a=>mkNews(a,'gnews'));
+}
+
+function mkNews(a, src) {
+  const isGn = src === 'gnews';
+  return {
+    id:    isGn ? uid() : (a.article_id||uid()),
+    title: a.title||'',
+    desc:  isGn ? (a.description||'') : (a.description||a.content?.slice(0,180)||''),
+    src:   isGn ? (a.source?.name||'GNews') : (a.source_id||'NewsData'),
+    url:   isGn ? (a.url||'#') : (a.link||'#'),
+    time:  isGn ? ago(new Date(a.publishedAt)) : (a.pubDate ? ago(new Date(a.pubDate)) : 'Recently'),
+    cat:   detectCat(a.title),
+    img:   isGn ? (a.image||null) : (a.image_url||null),
+    press: false,
+    views: Math.floor(Math.random()*5000+500)
+  };
+}
+
+function detectCat(t='') {
+  const l = t.toLowerCase();
+  if (l.includes('mdcat')) return 'MDCAT';
+  if (l.includes('ecat')) return 'ECAT';
+  if (l.includes('nts')||l.includes('entry test')) return 'Entry Test';
+  if (l.includes('result')||l.includes('merit')||l.includes('marks')) return 'Results';
+  if (l.includes('board')||l.includes('bise')||l.includes('matric')||l.includes('inter')) return 'Board';
+  if (l.includes('job')||l.includes('ppsc')||l.includes('fpsc')||l.includes('recruitment')) return 'Jobs';
+  if (l.includes('scholarship')||l.includes('fellowship')) return 'Scholarship';
+  if (l.includes('admission')||l.includes('apply')||l.includes('hec')||l.includes('university')) return 'Admission';
+  return 'General';
+}
+
+function dedup() {
+  const s = new Set();
+  allNews = allNews.filter(n=>{
+    const k=n.title.slice(0,38).toLowerCase();
+    if(s.has(k))return false; s.add(k); return true;
+  }).slice(0,15);
+}
+
+async function enrichImages() {
+  const qMap = {
+    MDCAT:'Pakistan medical students exam',ECAT:'Pakistan engineering students',
+    'Entry Test':'Pakistan exam hall students',Results:'Pakistan board result celebration',
+    Board:'Pakistan school students classroom',Jobs:'Pakistan office government job',
+    Scholarship:'Pakistan scholarship award ceremony',Admission:'Pakistan university campus',
+    General:'Pakistan education'
+  };
+  for (let i=0; i<Math.min(allNews.length,10); i++) {
+    if (!allNews[i].img) {
+      try {
+        const q = qMap[allNews[i].cat]||'Pakistan education';
+        const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=6&page=${Math.ceil((i+1)/6)}`,{headers:{Authorization:K.pexels}});
+        const d = await r.json();
+        if (d.photos?.length) allNews[i].img = d.photos[i%d.photos.length]?.src?.medium||null;
+      } catch(e){}
+    }
+  }
+}
+
+// ─── RENDER NEWS ────────────────────────────────────
+function renderHomeGrid() {
+  const el = document.getElementById('homeGrid');
+  const filtered = activeCat==='all' ? allNews : allNews.filter(n=>(CAT_CFG[n.cat]?.key||'general')===activeCat);
+  if (!filtered.length) { el.innerHTML='<div class="empty"><div class="empty-e">😔</div><div class="empty-t">No news found</div><div class="empty-d">Try refreshing</div></div>'; return; }
+  el.innerHTML = filtered.slice(0,6).map(n=>newsCardHTML(n)).join('');
+}
+
+function renderNewsGrid() {
+  const el = document.getElementById('newsGrid');
+  const filtered = activeCat2==='all' ? allNews : allNews.filter(n=>(CAT_CFG[n.cat]?.key||'general')===activeCat2);
+  if (!filtered.length) { el.innerHTML='<div class="empty"><div class="empty-e">😔</div><div class="empty-t">No news found</div></div>'; return; }
+  el.innerHTML = filtered.map(n=>newsCardHTML(n)).join('');
+}
+
+function newsCardHTML(n) {
+  const cfg = CAT_CFG[n.cat]||CAT_CFG.General;
+  const isSel = selected.has(n.id);
+  const views = n.views ? n.views.toLocaleString() : '—';
+  return `<div class="news-card ${isSel?'selected':''}" id="nc-${n.id}" onclick="toggleNews('${n.id}')">
+    <div class="card-img-wrap">
+      ${n.img
+        ? `<img class="card-img" src="${n.img}" alt="" loading="lazy" onerror="this.outerHTML='<div class=card-img-ph>${cfg.icon}</div>'">`
+        : `<div class="card-img-ph">${cfg.icon}</div>`}
+      ${n.press ? '<div class="card-press-badge">📄 Official Document</div>' : ''}
+      <div class="card-cat-badge" style="background:${cfg.color}">${cfg.icon} ${n.cat}</div>
+      <div class="card-selected-tick">✓</div>
+    </div>
+    <div class="card-body">
+      <div class="card-source-row">
+        <div class="card-source"><div class="card-source-dot"></div>${n.src}</div>
+        <div class="card-time">🕐 ${n.time}</div>
+      </div>
+      <div class="card-title">${n.title}</div>
+      <div class="card-desc">${n.desc}</div>
+      <div class="card-footer">
+        <div class="card-trending">👁 ${views} views</div>
+        <div class="card-select-btn">${isSel?'✓ Selected':'+ Select'}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleNews(id) {
+  selected.has(id) ? selected.delete(id) : selected.add(id);
+  document.querySelectorAll(`[id="nc-${id}"]`).forEach(el=>{
+    el.classList.toggle('selected', selected.has(id));
+    const btn = el.querySelector('.card-select-btn');
+    if (btn) btn.textContent = selected.has(id) ? '✓ Selected' : '+ Select';
+  });
+  updateStats();
+}
+
+function filterCat(c, el) {
+  activeCat = c;
+  document.querySelectorAll('#page-home .cat-chip').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderHomeGrid();
+}
+function filterCat2(c, el) {
+  activeCat2 = c;
+  document.querySelectorAll('#page-news .cat-chip').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderNewsGrid();
+}
+
+// ─── STATS ──────────────────────────────────────────
+function updateStats() {
+  document.getElementById('stNews').textContent    = allNews.length;
+  document.getElementById('stPosts').textContent   = prepPosts.filter(p=>p.plat==='fb').length;
+  document.getElementById('stJobs').textContent    = allNews.filter(n=>n.cat==='Jobs').length;
+  document.getElementById('stArchive').textContent = prepPosts.length;
+}
+
+// ─── GENERATE POSTS ─────────────────────────────────
+async function genAllPosts() {
+  let news = allNews.filter(n=>selected.has(n.id));
+  if (!news.length) news = allNews.slice(0,5);
+  if (!news.length) { showToast('⚠️ Load news first!'); return; }
+
+  setLoad('prepLoad',true);
+  const ctx = news.map(n=>`[${n.cat}] ${n.title} — ${n.desc} (Source: ${n.src})`).join('\n');
+  const dt  = new Date().toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const ts  = Date.now();
+
+  const prompts = {
+    fb:`You are Pakistan's top social media content creator for education. Write a STUNNING Facebook post.
+Date: ${dt}
+News:
+${ctx}
+Rules:
+- Open with: "🇵🇰 السلام علیکم Pakistan! ✨"
+- Cover EVERY news item beautifully with its own emoji line
+- Mix natural Roman Urdu phrases (zaroor, bohat acha, bilkul, etc)
+- Add source names for credibility
+- Use emojis: 📚🎓🏆⭐✨📝🔔💪🌟📊💼
+- 1 motivational line for Pakistani students
+- End: "👇 Share zaroor karein! Har student tak pohanchao! 🔄"
+- NO hashtags | 280-350 words
+RETURN ONLY POST TEXT.`,
+
+    ig:`Write a viral Instagram caption for Pakistan education & jobs news.
+Date: ${dt}
+News:
+${ctx}
+Rules:
+- KILLER first line that stops scrolling (ALL CAPS impact word)
+- Each news = 1 emoji bullet line
+- Source mentioned for each item
+- 2-line motivational ending in Roman Urdu
+- Blank line then EXACTLY 32 hashtags:
+#PakistanEducation #MDCAT2025 #ECAT2025 #BoardResults2025 #PakistanStudents #HEC #NTS #PPSC #FPSC #PakistanJobs #GovtJobs2025 #PakYouth #StudyPakistan #PakistanUniversity #Matric2025 #Inter2025 #Scholarship2025 #PakistanZindabad #Ilm #Taleem #PakistanNews #EducationPakistan #JobsPakistan #CareerPakistan and 8 more relevant
+- 200 words max before hashtags
+RETURN ONLY CAPTION + HASHTAGS.`,
+
+    tw:`Write a powerful 6-tweet Twitter/X thread.
+Date: ${dt}
+News:
+${ctx}
+Rules:
+- Tweet 1: "🧵 BREAKING 1/6 🇵🇰" + powerful hook
+- Tweets 2-5: One news item each, source mentioned, emoji, punchy
+- Tweet 6: "6/6 💪" + motivation + "RT for every Pakistani! 🔄" + 3 hashtags
+- EVERY tweet under 275 chars
+- Separate with: ---
+RETURN ONLY TWEETS SEPARATED BY ---.`
+  };
+
+  try {
+    const [fb,ig,tw] = await Promise.all([ai(prompts.fb),ai(prompts.ig),ai(prompts.tw)]);
+    const batch = [
+      { id:uid(), plat:'fb', text:fb, cat:news[0].cat, time:ts, newsIds:[...selected], img:news[0].img||null },
+      { id:uid(), plat:'ig', text:ig, cat:news[0].cat, time:ts, newsIds:[...selected], img:news[0].img||null },
+      { id:uid(), plat:'tw', text:tw, cat:news[0].cat, time:ts, newsIds:[...selected], img:news[0].img||null }
+    ];
+    prepPosts.unshift(...batch);
+    savePosts();
+    renderPrepared();
+    updateStats();
+    showToast('🎉 3 beautiful posts ready!');
+  } catch(e) { showToast('❌ Generation failed. Check internet.'); }
+
+  setLoad('prepLoad',false);
+}
+
+// ─── RENDER PREPARED POSTS ──────────────────────────
+function renderPrepared() {
+  const el = document.getElementById('preparedList');
+  const filtered = prepPosts.filter(p=>p.plat===curPlat);
+
+  if (!filtered.length) {
+    el.innerHTML = `<div class="empty"><div class="empty-e">✍️</div>
+      <div class="empty-t">No ${curPlat.toUpperCase()} posts yet</div>
+      <div class="empty-d">Select news from News tab then tap Generate Posts below</div></div>`;
+    return;
+  }
+
+  el.innerHTML = filtered.map(p => {
+    const dt = new Date(p.time).toLocaleDateString('en-PK',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    const cfg = CAT_CFG[p.cat]||CAT_CFG.General;
+    const daysLeft = Math.ceil((p.time + 14*86400000 - Date.now())/86400000);
+    const platNames = {fb:'Facebook Post',ig:'Instagram Caption',tw:'Twitter Thread'};
+    const platIcons = {fb:'📘',ig:'📸',tw:'🐦'};
+    const avatarSrc = userAvatar || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e8f5ee'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='42'%3E🎓%3C/text%3E%3C/svg%3E";
+
+    return `<div class="prep-card" id="pp-${p.id}">
+      <div class="prep-card-header">
+        <div class="prep-watermark"><img src="${avatarSrc}" alt=""></div>
+        <div class="prep-plat-icon ${p.plat}">${platIcons[p.plat]}</div>
+        <div class="prep-acc">
+          <div class="prep-acc-name">${platNames[p.plat]}</div>
+          <div class="prep-acc-sub">
+            <span style="color:${cfg.color};font-weight:700">${cfg.icon} ${p.cat}</span> · ${dt} · 
+            <span class="archive-badge">📅 ${daysLeft}d left</span>
+          </div>
+        </div>
+        <div class="prep-actions-top">
+          <div class="mini-btn" title="Add image" onclick="addImgToPost('${p.id}')">🖼</div>
+          <div class="mini-btn" title="Delete" onclick="deletePost('${p.id}')">🗑</div>
+        </div>
+      </div>
+      <div class="prep-post-body">
+        <div class="prep-post-bg"></div>
+        <div class="prep-post-bg-avatar"><img src="${avatarSrc}" alt=""></div>
+        <textarea class="prep-textarea" id="pt-${p.id}" oninput="updatePostText('${p.id}',this.value)">${p.text}</textarea>
+        ${p.img ? `<img class="prep-img-preview show" src="${p.img}" alt="Press release" id="pi-${p.id}">` : `<img class="prep-img-preview" src="" alt="" id="pi-${p.id}">`}
+      </div>
+      <div class="prep-footer">
+        <button class="pf-btn pf-copy" onclick="copyPrepPost('${p.id}')">📋 Copy</button>
+        <button class="pf-btn pf-redo" onclick="regenSinglePost('${p.id}')">🔄 Redo</button>
+        <button class="pf-btn pf-improve" onclick="improvePost('${p.id}')">✨ Improve</button>
+        <button class="pf-btn pf-img" onclick="sharePost('${p.plat}')">📤 Share</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function switchPlat(plat, btn) {
+  curPlat = plat;
+  document.querySelectorAll('#page-prepared .plat-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPrepared();
+}
+
+function updatePostText(id, val) {
+  const p = prepPosts.find(x=>x.id===id);
+  if (p) { p.text = val; savePosts(); }
+}
+
+function deletePost(id) {
+  prepPosts = prepPosts.filter(p=>p.id!==id);
+  savePosts(); renderPrepared(); updateStats();
+  showToast('🗑 Post deleted');
+}
+
+function copyPrepPost(id) {
+  const ta = document.getElementById('pt-'+id);
+  if (!ta || !ta.value.trim()) { showToast('⚠️ Empty post!'); return; }
+  navigator.clipboard.writeText(ta.value).then(()=>showToast('📋 Copied!')).catch(()=>{ta.select();document.execCommand('copy');showToast('📋 Copied!');});
+}
+
+async function regenSinglePost(id) {
+  const p = prepPosts.find(x=>x.id===id);
+  if (!p) return;
+  const ta = document.getElementById('pt-'+id);
+  if (ta) ta.value = '⏳ Regenerating...';
+  const news = allNews.filter(n=>p.newsIds?.includes(n.id)).slice(0,5);
+  const ctx  = news.length ? news.map(n=>`[${n.cat}] ${n.title}`).join('\n') : 'Pakistan education news';
+  const pMap = {
+    fb:`Write a DIFFERENT style Facebook post about Pakistan education. News:\n${ctx}\nUrdu+English mix, emojis, warm tone, 300 words, no hashtags. Return only post.`,
+    ig:`Write a DIFFERENT Instagram caption with 30 hashtags for:\n${ctx}\nCatchy, viral. Return only caption+hashtags.`,
+    tw:`Write a DIFFERENT 6-tweet Twitter thread about:\n${ctx}\nEach under 275 chars, separated by ---. Return only tweets.`
+  };
+  try { p.text = await ai(pMap[p.plat]); } catch(e) { p.text = 'Error regenerating. Try again.'; }
+  savePosts(); renderPrepared(); showToast('✅ Regenerated!');
+}
+
+async function improvePost(id) {
+  const p = prepPosts.find(x=>x.id===id);
+  if (!p) return;
+  const ta = document.getElementById('pt-'+id);
+  if (ta) ta.value = '✨ Improving...';
+  const prompt = `Improve this Pakistan ${p.plat} social media post. Make it more engaging, more beautiful emojis, better language, more professional and viral. Keep all information.\n\nOriginal:\n${p.text}\n\nReturn ONLY improved post.`;
+  try { p.text = await ai(prompt); } catch(e) {}
+  savePosts(); renderPrepared(); showToast('✨ Improved!');
+}
+
+function addImgToPost(id) {
+  const inp = document.getElementById('globalImgInput');
+  inp.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const p = prepPosts.find(x=>x.id===id);
+      if (p) { p.img = ev.target.result; savePosts(); }
+      const pi = document.getElementById('pi-'+id);
+      if (pi) { pi.src = ev.target.result; pi.classList.add('show'); }
+      showToast('🖼 Image added!');
+    };
+    reader.readAsDataURL(file);
+  };
+  inp.click();
+}
+
+function sharePost(plat) {
+  const urls = { fb: accs.fb.url||'https://facebook.com', ig: accs.ig.url||'https://instagram.com', tw: accs.tw.url||'https://twitter.com/compose/tweet' };
+  window.open(urls[plat], '_blank');
+  showToast('📤 Opening ' + plat.toUpperCase() + '...');
+}
+
+// ─── EDITOR PAGE ────────────────────────────────────
+function switchEdPlat(plat, btn) {
+  curEdPlat = plat;
+  document.querySelectorAll('#page-editor .plat-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const icons = {fb:'📘',ig:'📸',tw:'🐦'};
+  const names = {fb:'Facebook Post',ig:'Instagram Caption',tw:'Twitter Thread'};
+  document.getElementById('edIcon').textContent = icons[plat];
+  document.getElementById('edIcon').className   = 'prep-plat-icon ' + plat;
+  document.getElementById('edPlatName').textContent = names[plat];
+}
+
+function clearEditor() { document.getElementById('edTextarea').value=''; document.getElementById('edImgPreview').classList.remove('show'); showToast('🗑 Cleared'); }
+
+function copyEditorPost() {
+  const t = document.getElementById('edTextarea').value;
+  if (!t.trim()) { showToast('⚠️ Nothing to copy'); return; }
+  navigator.clipboard.writeText(t).then(()=>showToast('📋 Copied!')).catch(()=>{ document.getElementById('edTextarea').select(); document.execCommand('copy'); showToast('📋 Copied!'); });
+}
+
+async function aiImproveEditor() {
+  const cur = document.getElementById('edTextarea').value;
+  if (!cur.trim()) { showToast('⚠️ Write something first!'); return; }
+  document.getElementById('edTextarea').value = '✨ AI improving...';
+  try {
+    const res = await ai(`Improve this ${curEdPlat} Pakistan social media post. Make it more engaging, better emojis, professional and viral. Keep all info.\n\nOriginal:\n${cur}\n\nReturn ONLY improved post.`);
+    document.getElementById('edTextarea').value = res;
+    showToast('✨ Post improved!');
+  } catch(e) { document.getElementById('edTextarea').value = cur; showToast('❌ Error'); }
+}
+
+function loadEditorImg(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('edImgPreview').src = ev.target.result;
+    document.getElementById('edImgPreview').classList.add('show');
+    showToast('🖼 Image added!');
+  };
+  reader.readAsDataURL(file);
+}
+
+function loadUserAvatar(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    userAvatar = ev.target.result;
+    localStorage.setItem('safeer_avatar', userAvatar);
+    updateAvatarsUI();
+    showToast('✅ Photo saved!');
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateAvatarsUI() {
+  const src = userAvatar || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e8f5ee'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='42'%3E🎓%3C/text%3E%3C/svg%3E";
+  ['tbAvatarImg','sbAvatarImg','splashAvatarImg','edWatermark','edBgAvatar','profilePreview'].forEach(id=>{
+    const el = document.getElementById(id);
+    if (el) el.src = src;
+  });
+  document.querySelectorAll('[id^="chatBotAv"]').forEach(el => el.src = src);
+}
+
+// ─── CHAT ───────────────────────────────────────────
+function qc(t) { document.getElementById('chatIn').value=t; sendChat(); }
+
+async function sendChat() {
+  const inp = document.getElementById('chatIn');
+  const t   = inp.value.trim(); if (!t) return;
+  inp.value = '';
+  addBubble('user', t);
+  showTyping();
+
+  const newsCtx  = allNews.slice(0,6).map(n=>`• [${n.cat}] ${n.title} (${n.src})`).join('\n');
+  const latestPost = prepPosts.find(p=>p.plat==='fb');
+  const postCtx  = latestPost ? `\nLatest prepared FB post (first 250 chars): ${latestPost.text.slice(0,250)}` : '';
+
+  const sys = `You are Safeer AI — Pakistan's smartest education & jobs social media assistant.
+You speak warmly, naturally mix Roman Urdu (zaroor, bilkul, bohat acha, mashallah, etc).
+You're encouraging, expert, and always helpful.
+
+Today's Pakistan news:
+${newsCtx}${postCtx}
+
+You help: improving posts, writing captions, hashtags, education & jobs news summaries, exam tips, student motivation, career advice.
+Keep responses concise, actionable, use emojis. Answer in English with natural Urdu words mixed in.`;
+
+  chatHist.push({role:'user',content:t});
+
+  try {
+    const full = sys + '\n\nConversation:\n' + chatHist.map(m=>`${m.role}: ${m.content}`).join('\n') + '\n\nassistant:';
+    const r = await ai(full);
+    chatHist.push({role:'assistant',content:r});
+    hideTyping(); addBubble('bot',r);
+  } catch(e) {
+    try {
+      const msgs = [{role:'system',content:sys},...chatHist.map(m=>({role:m.role==='assistant'?'assistant':'user',content:m.content}))];
+      const r2 = await groq(msgs);
+      chatHist.push({role:'assistant',content:r2});
+      hideTyping(); addBubble('bot',r2);
+    } catch(e2) { hideTyping(); addBubble('bot','❌ Connection error. Please check internet and try again.'); }
+  }
+}
+
+function addBubble(role, text) {
+  const t   = new Date().toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit'});
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  const avatarSrc = userAvatar || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e8f5ee'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='42'%3E🎓%3C/text%3E%3C/svg%3E";
+  const avSrc = role==='bot' ? "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e8f5ee'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='42'%3E🤖%3C/text%3E%3C/svg%3E" : avatarSrc;
+  div.innerHTML = `<div class="msg-av"><img src="${avSrc}" alt=""></div><div><div class="msg-bub">${text.replace(/\n/g,'<br>')}</div><div class="msg-ts">${t}</div></div>`;
+  const cont = document.getElementById('chatMsgs');
+  const typ  = document.getElementById('typingEl');
+  if (typ) cont.insertBefore(div,typ); else cont.appendChild(div);
+  cont.scrollTop = cont.scrollHeight;
+}
+
+function showTyping() {
+  const cont = document.getElementById('chatMsgs');
+  const div  = document.createElement('div'); div.className='msg bot'; div.id='typingEl';
+  div.innerHTML = `<div class="msg-av"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e8f5ee'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='42'%3E🤖%3C/text%3E%3C/svg%3E" alt=""><div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;
+  cont.appendChild(div); cont.scrollTop = cont.scrollHeight;
+}
+function hideTyping() { const el=document.getElementById('typingEl'); if(el)el.remove(); }
+
+// ─── ACCOUNTS ───────────────────────────────────────
+function saveAcc(plat) {
+  const url  = document.getElementById(plat+'Url').value.trim();
+  const name = document.getElementById(plat+'Name').value.trim();
+  if (!url) { showToast('⚠️ Enter a URL'); return; }
+  accs[plat] = {url, name};
+  localStorage.setItem('safeer_accs', JSON.stringify(accs));
+  document.getElementById(plat+'Status').innerHTML = `<div class="connected-tag">✓ Connected — ${name||url}</div>`;
+  showToast('✅ Account saved!');
+}
+
+// ─── AI CALLS ───────────────────────────────────────
+async function ai(prompt) {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${K.gemini}`,{
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.88,maxOutputTokens:1200}})
+  });
+  const d = await r.json();
+  const t = d.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+  if (!t) throw new Error('No content'); return t;
+}
+
+async function groq(msgs) {
+  const r = await fetch('https://api.groq.com/openai/v1/chat/completions',{
+    method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${K.groq}`},
+    body:JSON.stringify({model:'llama3-8b-8192',messages:msgs,max_tokens:900,temperature:0.88})
+  });
+  const d = await r.json();
+  const t = d.choices?.[0]?.message?.content?.trim();
+  if (!t) throw new Error('No content'); return t;
+}
+
+// ─── STORAGE ────────────────────────────────────────
+function savePosts() { try { localStorage.setItem('safeer_posts',JSON.stringify(prepPosts)); } catch(e){} }
+function cleanOldPosts() {
+  const now = Date.now();
+  prepPosts = prepPosts.filter(p => now - p.time < 14*86400000);
+  savePosts();
+}
+function loadStorage() {
+  try {
+    const p = localStorage.getItem('safeer_posts');
+    if (p) prepPosts = JSON.parse(p);
+    const a = localStorage.getItem('safeer_accs');
+    if (a) {
+      accs = JSON.parse(a);
+      ['fb','ig','tw'].forEach(pl => {
+        if (accs[pl]?.url) {
+          document.getElementById(pl+'Url').value  = accs[pl].url;
+          document.getElementById(pl+'Name').value = accs[pl].name;
+          document.getElementById(pl+'Status').innerHTML = `<div class="connected-tag">✓ Connected — ${accs[pl].name||accs[pl].url}</div>`;
+        }
+      });
+    }
+    const av = localStorage.getItem('safeer_avatar');
+    if (av) { userAvatar = av; updateAvatarsUI(); }
+    cleanOldPosts();
+    updateStats();
+  } catch(e) {}
+}
+
+// ─── UTILS ──────────────────────────────────────────
+function setLoad(id,on) { document.getElementById(id)?.classList.toggle('show',on); }
+function uid() { return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function ago(d) {
+  const s=Math.floor((Date.now()-d)/1000);
+  if(s<60) return s+'s ago'; if(s<3600) return Math.floor(s/60)+'m ago';
+  if(s<86400) return Math.floor(s/3600)+'h ago'; return Math.floor(s/86400)+'d ago';
+}
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+function fallback() {
+  return [
+    {id:'a1',title:'MDCAT 2025: PMC Officially Announces Registration Dates and Schedule',desc:'Pakistan Medical Commission released official MDCAT 2025 registration schedule. All medical students must register through PMC portal before the closing date.',src:'PMC Official',time:'45m ago',cat:'MDCAT',img:null,url:'#',views:12400},
+    {id:'a2',title:'Punjab Board Matric Annual Results 2025 Declared — Full Merit List',desc:'BISE Lahore, Gujranwala, Rawalpindi boards declared Matric 2025 annual results. Top position holders announced from all Punjab boards.',src:'BISE Punjab',time:'2h ago',cat:'Board',img:null,url:'#',views:34200},
+    {id:'a3',title:'HEC Announces 10,000 Undergraduate Scholarships for Deserving Students',desc:'Higher Education Commission opened applications for 10,000 undergraduate scholarships for talented students from low-income families across all provinces.',src:'HEC Pakistan',time:'4h ago',cat:'Scholarship',img:null,url:'#',views:8900},
+    {id:'a4',title:'ECAT 2025: UET Releases Complete Schedule for Engineering Entry Test',desc:'University of Engineering & Technology released ECAT 2025 complete schedule for all cities. Candidates can register through official UET admissions portal.',src:'UET Official',time:'6h ago',cat:'ECAT',img:null,url:'#',views:15700},
+    {id:'a5',title:'Sindh Board Inter Part 1 & Part 2 Results 2025 Announced Today',desc:'Board of Intermediate Education Karachi announced Inter Part 1 and Part 2 annual results. All Sindh board students can check results online.',src:'BISE Karachi',time:'8h ago',cat:'Results',img:null,url:'#',views:29300},
+    {id:'a6',title:'FPSC Announces 2,500 Government Jobs — Apply Before Deadline',desc:'Federal Public Service Commission announced 2,500 federal government jobs across all departments. Eligible candidates from all provinces can apply online immediately.',src:'FPSC Pakistan',time:'10h ago',cat:'Jobs',img:null,url:'#',views:45000},
+    {id:'a7',title:'NTS Test Schedule 2025 Released for Teaching Positions Nationwide',desc:'National Testing Service released NTS test schedule for thousands of government teaching positions in all provinces. Online registration now open.',src:'NTS Pakistan',time:'12h ago',cat:'Entry Test',img:null,url:'#',views:18600}
+  ];
+}
+</script>
+</body>
+</html>
