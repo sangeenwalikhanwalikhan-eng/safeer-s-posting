@@ -1062,9 +1062,33 @@ async function fetchNews() {
 
 async function doRefresh() { autoTimer = 7200; await fetchNews(); }
 
+// CORS proxy list — tries each until one works
+const PROXIES = [
+  'https://corsproxy.io/?',
+  'https://api.allorigins.win/raw?url=',
+  'https://cors-anywhere.herokuapp.com/'
+];
+
+async function fetchWithProxy(url) {
+  // First try direct (works from localhost)
+  try {
+    const r = await fetch(url, {mode:'cors'});
+    if (r.ok) return r;
+  } catch(e) {}
+  // Try each proxy
+  for (const proxy of PROXIES) {
+    try {
+      const r = await fetch(proxy + encodeURIComponent(url));
+      if (r.ok) return r;
+    } catch(e) {}
+  }
+  throw new Error('All proxies failed');
+}
+
 async function fromNewsData(q) {
   try {
-    const r = await fetch(`https://newsdata.io/api/1/news?apikey=${K.newsdata}&q=${encodeURIComponent(q)}&country=pk&language=en&category=education,business`, {mode:'cors'});
+    const url = `https://newsdata.io/api/1/news?apikey=${K.newsdata}&q=${encodeURIComponent(q)}&country=pk&language=en&timeframe=24`;
+    const r = await fetchWithProxy(url);
     const d = await r.json();
     return (d.results||[]).slice(0,6).map(a=>mkNews(a,'newsdata'));
   } catch(e) { return []; }
@@ -1072,7 +1096,8 @@ async function fromNewsData(q) {
 
 async function fromGNews(q) {
   try {
-    const r = await fetch(`https://gnews.io/api/v4/search?q=${encodeURIComponent(q)}&lang=en&country=pk&max=6&apikey=${K.gnews}`, {mode:'cors'});
+    const url = `https://gnews.io/api/v4/search?q=${encodeURIComponent(q)}&lang=en&country=pk&max=6&apikey=${K.gnews}&from=${new Date(Date.now()-86400000).toISOString().split('T')[0]}`;
+    const r = await fetchWithProxy(url);
     const d = await r.json();
     return (d.articles||[]).slice(0,6).map(a=>mkNews(a,'gnews'));
   } catch(e) { return []; }
