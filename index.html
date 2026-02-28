@@ -994,10 +994,34 @@ function goto(id, el) {
 }
 
 // ─── FETCH NEWS ─────────────────────────────────────
-const QUERIES = {
-  edu:  ['Pakistan MDCAT 2025','Pakistan board result 2025','HEC Pakistan scholarship 2025','ECAT Pakistan 2025','Pakistan education news'],
-  jobs: ['Pakistan government jobs 2025','PPSC FPSC jobs Pakistan','Pakistan army navy jobs 2025','Federal government jobs Pakistan']
-};
+// STRICTLY Pakistan Education & Jobs only
+const EDU_QUERIES = [
+  'Pakistan MDCAT 2025 PMC',
+  'Pakistan board result 2025 matric inter',
+  'HEC Pakistan scholarship admission 2025',
+  'ECAT NTS Pakistan entry test 2025',
+  'Pakistan university admission result 2025'
+];
+const JOBS_QUERIES = [
+  'Pakistan government jobs PPSC FPSC 2025',
+  'Pakistan army navy air force jobs 2025',
+  'Federal provincial government jobs Pakistan 2025',
+  'Pakistan NTS OTS PTS jobs test 2025'
+];
+
+// Keywords to FILTER OUT non-education/jobs news
+const BLOCK_WORDS = ['cricket','football','match','sports','IPL','PSL','politics','election','attack','bomb','flood','earthquake','weather','showbiz','drama','film','movie','actor','singer','music','fashion','celebrity','TikTok','Instagram','meme','viral video','price hike','petrol','dollar','rupee','stock','market','business','economy','trade','murder','accident','police','court','lawsuit','arrest','president','prime minister','minister','parliament','PTI','PPP','PMLN','army operation','military','nato','war','india','israel','gaza','ukraine'];
+
+function isRelevant(title='', desc='') {
+  const text = (title + ' ' + desc).toLowerCase();
+  // Must contain education or jobs keywords
+  const eduWords = ['education','school','college','university','student','exam','test','result','board','mdcat','ecat','nts','hec','scholarship','admission','matric','inter','degree','class','study','ilm','taleem','learning'];
+  const jobWords = ['job','jobs','vacancy','vacancies','recruitment','ppsc','fpsc','fpsc','hiring','career','appointment','apply','post','position','government job','sarkari naukri'];
+  const hasEdu  = eduWords.some(w => text.includes(w));
+  const hasJobs = jobWords.some(w => text.includes(w));
+  const hasBlock = BLOCK_WORDS.some(w => text.includes(w));
+  return (hasEdu || hasJobs) && !hasBlock;
+}
 
 async function fetchNews() {
   setLoad('homeLoad',true); setLoad('newsLoad',true);
@@ -1006,42 +1030,52 @@ async function fetchNews() {
   rIc.style.animation = 'spin 0.8s linear infinite';
 
   try {
-    const qEdu  = QUERIES.edu[Math.floor(Math.random()*QUERIES.edu.length)];
-    const qJobs = QUERIES.jobs[Math.floor(Math.random()*QUERIES.jobs.length)];
-    const [r1,r2,r3] = await Promise.allSettled([
+    const qEdu  = EDU_QUERIES[Math.floor(Math.random()*EDU_QUERIES.length)];
+    const qJobs = JOBS_QUERIES[Math.floor(Math.random()*JOBS_QUERIES.length)];
+    const qEdu2 = EDU_QUERIES[Math.floor(Math.random()*EDU_QUERIES.length)];
+
+    const [r1,r2,r3,r4] = await Promise.allSettled([
       fromNewsData(qEdu),
       fromGNews(qEdu),
-      fromNewsData(qJobs)
+      fromNewsData(qJobs),
+      fromGNews(qEdu2)
     ]);
     if (r1.status==='fulfilled') allNews.push(...r1.value);
     if (r2.status==='fulfilled') allNews.push(...r2.value);
     if (r3.status==='fulfilled') allNews.push(...r3.value);
+    if (r4.status==='fulfilled') allNews.push(...r4.value);
+
+    // STRICTLY filter only education & jobs
+    allNews = allNews.filter(n => isRelevant(n.title, n.desc));
     dedup();
     if (!allNews.length) allNews = fallback();
     await enrichImages();
   } catch(e) { allNews = fallback(); }
 
-  // Auto-clean old posts (2 weeks)
   cleanOldPosts();
   renderHomeGrid(); renderNewsGrid();
   updateStats();
   setLoad('homeLoad',false); setLoad('newsLoad',false);
   rIc.style.animation = '';
-  showToast('✅ News updated — ' + allNews.length + ' articles!');
+  showToast('✅ ' + allNews.length + ' Education & Jobs news loaded!');
 }
 
 async function doRefresh() { autoTimer = 7200; await fetchNews(); }
 
 async function fromNewsData(q) {
-  const r = await fetch(`https://newsdata.io/api/1/news?apikey=${K.newsdata}&q=${encodeURIComponent(q)}&country=pk&language=en`);
-  const d = await r.json();
-  return (d.results||[]).slice(0,5).map(a=>mkNews(a,'newsdata'));
+  try {
+    const r = await fetch(`https://newsdata.io/api/1/news?apikey=${K.newsdata}&q=${encodeURIComponent(q)}&country=pk&language=en&category=education,business`, {mode:'cors'});
+    const d = await r.json();
+    return (d.results||[]).slice(0,6).map(a=>mkNews(a,'newsdata'));
+  } catch(e) { return []; }
 }
 
 async function fromGNews(q) {
-  const r = await fetch(`https://gnews.io/api/v4/search?q=${encodeURIComponent(q)}&lang=en&country=pk&max=5&apikey=${K.gnews}`);
-  const d = await r.json();
-  return (d.articles||[]).slice(0,5).map(a=>mkNews(a,'gnews'));
+  try {
+    const r = await fetch(`https://gnews.io/api/v4/search?q=${encodeURIComponent(q)}&lang=en&country=pk&max=6&apikey=${K.gnews}`, {mode:'cors'});
+    const d = await r.json();
+    return (d.articles||[]).slice(0,6).map(a=>mkNews(a,'gnews'));
+  } catch(e) { return []; }
 }
 
 function mkNews(a, src) {
@@ -1241,7 +1275,10 @@ RETURN ONLY TWEETS SEPARATED BY ---.`
     renderPrepared();
     updateStats();
     showToast('🎉 3 beautiful posts ready!');
-  } catch(e) { showToast('❌ Generation failed. Check internet.'); }
+  } catch(e) {
+    showToast('⚠️ Generation failed. Please try again!');
+    console.error(e);
+  }
 
   setLoad('prepLoad',false);
 }
@@ -1467,12 +1504,8 @@ Keep responses concise, actionable, use emojis. Answer in English with natural U
     chatHist.push({role:'assistant',content:r});
     hideTyping(); addBubble('bot',r);
   } catch(e) {
-    try {
-      const msgs = [{role:'system',content:sys},...chatHist.map(m=>({role:m.role==='assistant'?'assistant':'user',content:m.content}))];
-      const r2 = await groq(msgs);
-      chatHist.push({role:'assistant',content:r2});
-      hideTyping(); addBubble('bot',r2);
-    } catch(e2) { hideTyping(); addBubble('bot','❌ Connection error. Please check internet and try again.'); }
+    hideTyping();
+    addBubble('bot','⚠️ AI is busy right now. Please wait a moment and try again. Make sure your internet is working! 🌐');
   }
 }
 
@@ -1510,18 +1543,41 @@ function saveAcc(plat) {
 
 // ─── AI CALLS ───────────────────────────────────────
 async function ai(prompt) {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${K.gemini}`,{
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.88,maxOutputTokens:1200}})
-  });
-  const d = await r.json();
-  const t = d.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-  if (!t) throw new Error('No content'); return t;
+  // Try Gemini 1.5 Flash first
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${K.gemini}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.88,maxOutputTokens:1200}})
+    });
+    if (!r.ok) throw new Error('Gemini error ' + r.status);
+    const d = await r.json();
+    const t = d.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    if (!t) throw new Error('No content');
+    return t;
+  } catch(e1) {
+    // Fallback: Gemini 1.0 Pro
+    try {
+      const r2 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${K.gemini}`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+      });
+      const d2 = await r2.json();
+      const t2 = d2.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (!t2) throw new Error('No content');
+      return t2;
+    } catch(e2) {
+      throw new Error('AI unavailable. Please check your Gemini API key.');
+    }
+  }
 }
 
+// Keep groq as backup but with CORS fix
 async function groq(msgs) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions',{
-    method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${K.groq}`},
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':`Bearer ${K.groq}`},
     body:JSON.stringify({model:'llama3-8b-8192',messages:msgs,max_tokens:900,temperature:0.88})
   });
   const d = await r.json();
