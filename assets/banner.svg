@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Safeer Posting banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#052414"/>
+      <stop offset="0.55" stop-color="#0b3d24"/>
+      <stop offset="1" stop-color="#0f5132"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5d98b"/>
+      <stop offset="1" stop-color="#d9a52e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2">
+    <circle cx="1090" cy="10" r="170"/>
+    <circle cx="1090" cy="10" r="235"/>
+    <circle cx="1090" cy="10" r="300"/>
+  </g>
+  <g opacity="0.9">
+    <rect x="980" y="92" width="136" height="136" rx="34" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <text x="1048" y="158" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="bold" fill="url(#gold)">SP</text>
+    <text x="1048" y="192" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="3" fill="#d7e9de">PAKISTAN</text>
+  </g>
+  <text x="80" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" fill="#ffffff">Safeer Posting</text>
+  <text x="82" y="178" font-family="Arial, Helvetica, sans-serif" font-size="21" letter-spacing="5" fill="#f0c75e">EDUCATION • NEWS • JOBS</text>
+  <line x1="82" y1="208" x2="470" y2="208" stroke="url(#gold)" stroke-width="3"/>
+  <text x="82" y="248" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#cfe3d8">AI-powered social posting dashboard for Pakistani students</text>
+</svg>
