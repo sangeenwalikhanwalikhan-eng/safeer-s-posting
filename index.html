@@ -848,6 +848,20 @@ Kya help chahiye aaj? 🇵🇰</div>
 
       <div class="acc-card">
         <div class="acc-head">
+          <div class="acc-plat" style="background:#FEF3C7">🔑</div>
+          <div><div class="acc-plat-name">API Keys</div><div class="acc-plat-sub">Saved only in this browser — never uploaded</div></div>
+        </div>
+        <input class="acc-input" id="keyGemini" type="password" placeholder="Google Gemini API key" autocomplete="off">
+        <input class="acc-input" id="keyGroq" type="password" placeholder="Groq API key" autocomplete="off">
+        <input class="acc-input" id="keyNewsdata" type="password" placeholder="NewsData.io API key" autocomplete="off">
+        <input class="acc-input" id="keyGnews" type="password" placeholder="GNews API key" autocomplete="off">
+        <input class="acc-input" id="keyPexels" type="password" placeholder="Pexels API key" autocomplete="off">
+        <button class="acc-save" onclick="saveKeys()">✓ Save API Keys</button>
+        <div id="keysStatus"></div>
+      </div>
+
+      <div class="acc-card">
+        <div class="acc-head">
           <div class="acc-plat fb">📘</div>
           <div><div class="acc-plat-name">Facebook</div><div class="acc-plat-sub">Your page or profile link</div></div>
         </div>
@@ -904,13 +918,14 @@ Kya help chahiye aaj? 🇵🇰</div>
    ===================================================== */
 
 // ─── KEYS ───────────────────────────────────────────
-const K = {
-  gemini:   'AIzaSyCNhBrjxT-En4WevDswcGARAJT_po0wOZk',
-  groq:     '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',
-  newsdata: 'pub_da5d217041994362bb78f981b64a4f04',
-  gnews:    'dc6559588f28b3a02d6141074100f29f',
-  pexels:   'HYKFBLXkW4MGHlO0GsTPUd3IC3rnRpkTcJBXh1ixHPh1226Cry23pURL'
-};
+// ─── KEYS ───────────────────────────────────────────
+// Never hardcode API keys in a public file.
+// Users add their own keys in Settings → API Keys. They are saved only in this browser.
+const K = { gemini:'', groq:'', newsdata:'', gnews:'', pexels:'' };
+try {
+  const savedKeys = JSON.parse(localStorage.getItem('safeer_keys') || '{}');
+  Object.keys(K).forEach(k => { if (savedKeys[k]) K[k] = savedKeys[k]; });
+} catch(e) {}
 
 // ─── STATE ──────────────────────────────────────────
 let allNews     = [];
@@ -1566,6 +1581,34 @@ function saveAcc(plat) {
   showToast('✅ Account saved!');
 }
 
+function fillKeys() {
+  const map = {gemini:'keyGemini', groq:'keyGroq', newsdata:'keyNewsdata', gnews:'keyGnews', pexels:'keyPexels'};
+  Object.keys(map).forEach(k => {
+    const el = document.getElementById(map[k]);
+    if (el) el.value = K[k] || '';
+  });
+  const status = document.getElementById('keysStatus');
+  if (status) {
+    const has = Object.values(K).some(Boolean);
+    status.innerHTML = has
+      ? '<div class="connected-tag">✓ API keys saved in this browser</div>'
+      : '<div class="info-note">⚠️ No API keys yet. Add at least one to enable live news and AI.</div>';
+  }
+}
+
+function saveKeys() {
+  const map = {gemini:'keyGemini', groq:'keyGroq', newsdata:'keyNewsdata', gnews:'keyGnews', pexels:'keyPexels'};
+  const saved = {};
+  Object.keys(map).forEach(k => {
+    const v = (document.getElementById(map[k])?.value || '').trim();
+    K[k] = v;
+    saved[k] = v;
+  });
+  localStorage.setItem('safeer_keys', JSON.stringify(saved));
+  fillKeys();
+  showToast('✅ API keys saved!');
+}
+
 // ─── AI CALLS ───────────────────────────────────────
 async function ai(prompt) {
   // Try Gemini 1.5 Flash first
@@ -1636,6 +1679,7 @@ function loadStorage() {
     if (av) { userAvatar = av; updateAvatarsUI(); }
     cleanOldPosts();
     updateStats();
+    fillKeys();
   } catch(e) {}
 }
 
